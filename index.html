@@ -50,6 +50,7 @@
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+  <script defer src="./static/js/results.js"></script>
 </head>
 <body>
 
@@ -167,21 +168,160 @@
   </div>
 </section>
 
-<section class="hero teaser">
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Overview</h2>
+    <video class="overview-video" controls playsinline preload="metadata">
+      <source src="./static/videos/overview.mp4#t=0.1" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+
+<section class="section results-section" id="results">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <!-- Comparison with Vanilla Mamba and Cross-Attention. -->
+    <div class="result-task">
+      <h3 class="title is-4">Comparison with Vanilla Mamba and Cross-Attention</h3>
+      <p class="result-desc">Task: human dance synthesis from music.</p>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_ablation/s1_vanilla_mamba.mp4"></video><figcaption>Vanilla Mamba</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_ablation/s1_cross_attention.mp4"></video><figcaption>Cross-Attention</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/dance_ablation/s1_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_ablation/s2_vanilla_mamba.mp4"></video><figcaption>Vanilla Mamba</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_ablation/s2_cross_attention.mp4"></video><figcaption>Cross-Attention</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/dance_ablation/s2_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
       </div>
     </div>
-      <div class="columns is-centered has-text-centered">
-        <video id="teaser" autoplay controls muted loop playsinline width="50%" height="100%">
-          <source src="./static/videos/TCM_ready.mp4"
-                  type="video/mp4">
-        </video>
+
+    <!-- Human Dance Synthesis from Music. -->
+    <div class="result-task">
+      <h3 class="title is-4">Human Dance Synthesis from Music</h3>
+      <p class="result-desc">Our method generates motion that better matches the music beats.</p>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s1_bailando.mp4"></video><figcaption>Bailando</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s1_edge.mp4"></video><figcaption>EDGE</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s1_bdam.mp4"></video><figcaption>BDAM</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s1_lodge.mp4"></video><figcaption>Lodge</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/dance_sota/s1_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
       </div>
-      <div class="content has-text-centered">
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s2_bailando.mp4"></video><figcaption>Bailando</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s2_edge.mp4"></video><figcaption>EDGE</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s2_bdam.mp4"></video><figcaption>BDAM</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/dance_sota/s2_lodge.mp4"></video><figcaption>Lodge</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/dance_sota/s2_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
       </div>
     </div>
+
+    <!-- Motion Estimation from Egocentric Video. -->
+    <div class="result-task">
+      <h3 class="title is-4">Motion Estimation from Egocentric Video</h3>
+      <p class="result-desc">Full-body motion is estimated from the egocentric video captured by the wearer.</p>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row inputs single">
+          <figure class="result-item is-input is-square"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s1_input.mp4"></video><figcaption>Egocentric video (input)</figcaption></figure>
+        </div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s1_egoego.mp4"></video><figcaption>EgoEgo</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s1_avatarposer.mp4"></video><figcaption>AvatarPoser</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s1_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s1_ground_truth.mp4"></video><figcaption>Ground Truth</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row inputs single">
+          <figure class="result-item is-input is-square"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s2_input.mp4"></video><figcaption>Egocentric video (input)</figcaption></figure>
+        </div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s2_egoego.mp4"></video><figcaption>EgoEgo</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s2_avatarposer.mp4"></video><figcaption>AvatarPoser</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s2_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_video/s2_ground_truth.mp4"></video><figcaption>Ground Truth</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Human Dance Estimation from Egocentric Video and Music. -->
+    <div class="result-task">
+      <h3 class="title is-4">Human Dance Estimation from Egocentric Video and Music</h3>
+      <p class="result-desc">The dancer's motion is estimated from the egocentric view together with the music.</p>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row inputs">
+          <figure class="result-item is-input is-square"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s1_ego_view.mp4"></video><figcaption>Egocentric view</figcaption></figure>
+          <figure class="result-item is-input"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s1_third_view.mp4"></video><figcaption>Third-person view</figcaption></figure>
+        </div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s1_edge.mp4"></video><figcaption>EDGE</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s1_egoego.mp4"></video><figcaption>EgoEgo</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/ego_music_dance/s1_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row inputs">
+          <figure class="result-item is-input is-square"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s2_ego_view.mp4"></video><figcaption>Egocentric view</figcaption></figure>
+          <figure class="result-item is-input"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s2_third_view.mp4"></video><figcaption>Third-person view</figcaption></figure>
+        </div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s2_edge.mp4"></video><figcaption>EDGE</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/ego_music_dance/s2_egoego.mp4"></video><figcaption>EgoEgo</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" data-audio-source src="./static/videos/results/ego_music_dance/s2_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Human Motion Synthesis from Object Movement. -->
+    <div class="result-task">
+      <h3 class="title is-4">Human Motion Synthesis from Object Movement</h3>
+      <p class="result-desc">Human motion is synthesized from the movement of the object being manipulated.</p>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s1_omomo.mp4"></video><figcaption>OMOMO</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s1_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s1_ground_truth.mp4"></video><figcaption>Ground Truth</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="result-group">
+        <div class="result-toolbar"></div>
+        <div class="result-row">
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s2_omomo.mp4"></video><figcaption>OMOMO</figcaption></figure>
+          <figure class="result-item is-ours"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s2_tcm.mp4"></video><figcaption><b>TCM</b> (ours)</figcaption></figure>
+          <figure class="result-item"><video muted playsinline preload="metadata" src="./static/videos/results/object_motion/s2_ground_truth.mp4"></video><figcaption>Ground Truth</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
