@@ -263,3 +263,112 @@ body {
   width: 2000%;
   max-width: none !important;
 }
+
+
+/* Overview video. */
+.overview-video {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Per-method result videos. */
+.result-task {
+  margin-top: 3rem;
+}
+
+.result-task .title {
+  font-family: 'Google Sans', sans-serif;
+  margin-bottom: 0.5rem;
+}
+
+.result-desc {
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.result-group + .result-group {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.result-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.result-row + .result-row {
+  margin-top: 0.75rem;
+}
+
+/* Input videos sit above the method outputs, at a smaller size. */
+.result-row.inputs {
+  max-width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result-row.inputs.single {
+  max-width: 260px;
+}
+
+/* --ar is the clip's aspect ratio: items in a row grow in proportion to it,
+   so all videos in a row end up the same height. */
+.result-item {
+  --ar: 1.7778;
+  flex: var(--ar) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.result-item.is-square {
+  --ar: 1;
+}
+
+.result-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+  background: #f3f3f3;
+  border-radius: 6px;
+}
+
+.result-item.is-ours video {
+  outline: 3px solid hsl(204, 86%, 53%);
+  outline-offset: 2px;
+}
+
+.result-item figcaption {
+  margin-top: 0.4rem;
+  text-align: center;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.95rem;
+}
+
+.result-item.is-input figcaption {
+  color: #777;
+}
+
+@media screen and (max-width: 768px) {
+  .result-row {
+    flex-wrap: wrap;
+  }
+
+  .result-item {
+    flex: 1 1 45%;
+  }
+
+  .result-row.inputs {
+    max-width: 100%;
+  }
+}
